@@ -29,7 +29,7 @@ const createCart = (products: IProduct[]): PayPalCartGenerator =>
         quantity: 1,
         unit_amount: {
             currency_code: "USD",
-            value: product.price.toString(),
+            value: Number(product.price).toFixed(2),
         },
     })));
 
