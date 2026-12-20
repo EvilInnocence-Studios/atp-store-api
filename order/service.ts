@@ -96,6 +96,9 @@ export const Order = {
         if (order.transactionId && order.transactionId === transactionId) {
             // Finalize the order
             const payPalResult = await captureOrder(order.transactionId);
+            if (payPalResult.jsonResponse?.status !== "COMPLETED") {
+                throw error500(`PayPal capture did not complete (status: ${payPalResult.jsonResponse?.status ?? "unknown"})`);
+            }
             const finalOrder = await Order.update(order.id, { status: "complete" });
 
             // Send order confirmation email
